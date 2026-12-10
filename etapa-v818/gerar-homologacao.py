@@ -49,5 +49,5 @@ icons.mkdir(exist_ok=True)
 for f in ("icon-180.png","icon-192.png","icon-512.png"):
     shutil.copyfile(origem/"v817-pwa"/f,icons/f)
 manifest=json.loads((origem/"v817-pwa"/"manifest.webmanifest").read_text())
-manifest.update(id="../index.html",start_url="../index.html",scope="../",name="Meu Casamento Homologação",short_name="Casamento Teste")
+manifest.update(id=urlsplit(args.retorno).path,start_url="../index.html",scope="../",name="Meu Casamento Homologação",short_name="Casamento Teste")
 (icons/"manifest.webmanifest").write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding="utf-8")
